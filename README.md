@@ -1,322 +1,312 @@
-# Museo "Villa Serena" — Piattaforma digitale
+<div align="center">
 
-Prototipo di piattaforma digitale per la gestione integrata dei processi di
-un'impresa culturale (museo), realizzato come Project Work del Corso di
-Laurea in Informatica per le Aziende Digitali (L-31) — Università Telematica
-Pegaso.
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:4F46E5,50:6D28D9,100:8B5CF6&height=240&section=header&text=Michele&fontSize=72&fontColor=ffffff&fontAlignY=38&animation=fadeIn&desc=Junior%20Software%20Developer&descSize=22&descAlignY=60" alt="Header" />
 
-La piattaforma copre, in un unico sistema, la relazione con il visitatore
-(catalogo, eventi, prenotazioni, pagamento online, biglietto digitale con
-QR code) e la gestione interna del personale (anagrafica con dati cifrati,
-ferie/permessi, turni, dashboard con indicatori sintetici).
+<a href="https://github.com/MichelePA26">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=8B5CF6&center=true&vCenter=true&width=760&height=50&lines=Junior+Developer+full+stack+con+una+grande+voglia+di+crescere;Angular+%7C+Spring+Boot+%7C+MySQL;Codice+pulito%2C+sicuro+e+orientato+al+prodotto;Neolaureato+in+Informatica+per+le+Aziende+Digitali" alt="Typing SVG" />
+</a>
 
-Per la descrizione completa dell'architettura, delle scelte progettuali e
-dei test effettuati, vedi il report tecnico incluso in questo repository
-(`Report_PW_Museo_Villa_Serena.odt`).
+<br/>
 
----
+![Laurea](https://img.shields.io/badge/Laurea-Informatica%20per%20le%20Aziende%20Digitali%20(L--31)-4F46E5?style=for-the-badge&logo=googlescholar&logoColor=white)
+![Ateneo](https://img.shields.io/badge/Universit%C3%A0-Telematica%20Pegaso-6D28D9?style=for-the-badge&logo=bookstack&logoColor=white)
+![Location](https://img.shields.io/badge/Italia-8B5CF6?style=for-the-badge&logo=googlemaps&logoColor=white)
 
-## Indice
+<br/>
 
-- [Stack tecnologico](#stack-tecnologico)
-- [Prerequisiti](#prerequisiti)
-- [Avvio rapido con Docker (consigliato)](#avvio-rapido-con-docker-consigliato)
-- [Avvio manuale (senza Docker)](#avvio-manuale-senza-docker)
-- [Variabili d'ambiente](#variabili-dambiente)
-- [Credenziali PayPal Sandbox](#credenziali-paypal-sandbox-solo-per-testare-i-pagamenti)
-- [Primo accesso e ruoli di test](#primo-accesso-e-ruoli-di-test)
-- [Documentazione delle API](#documentazione-delle-api)
-- [Struttura del repository](#struttura-del-repository)
-- [Documentazione aggiuntiva](#documentazione-aggiuntiva)
+[![Portfolio](https://img.shields.io/badge/Portfolio-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://michelepa26.github.io)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-6D28D9?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michelepa26)
+[![Email](https://img.shields.io/badge/Email-8B5CF6?style=for-the-badge&logo=gmail&logoColor=white)](mailto:maxyray7650@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-312E81?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MichelePA26)
+
+<br/>
+
+![Profile Views](https://komarev.com/ghpvc/?username=MichelePA26&label=Visualizzazioni%20profilo&color=6D28D9&style=flat-square)
+![Followers](https://img.shields.io/github/followers/MichelePA26?label=Follower&style=flat-square&color=4F46E5&labelColor=1E1B4B)
+![Stars](https://img.shields.io/github/stars/MichelePA26/PW-VillaSerena-L31?label=Stelle&style=flat-square&color=8B5CF6&labelColor=1E1B4B)
+
+</div>
 
 ---
 
-## Stack tecnologico
+## Chi sono
 
-Livello            | Tecnologia               
----                |---                       
-Front-end          | Angular 17 (TypeScript)  
-Back-end           | Java 17 + Spring Boot    
-Database           | MySQL 8                  
-Autenticazione     | Spring Security + JWT    
-Pagamenti          | PayPal Checkout REST API 
-Containerizzazione | Docker + Docker Compose 
+Sono uno **sviluppatore software junior**, da poco laureato in *Informatica per le Aziende Digitali (L-31)* presso l'Università Telematica Pegaso, e lavoro già nel reparto IT della mia azienda, dove mi occupo di sviluppo e supporto applicativo. Ogni giorno lavoro con **Angular, MySQL e Git** in un contesto reale, con requisiti veri, utenti veri e scadenze vere.
 
----
+Mi piace progettare software dall'inizio alla fine: dall'analisi dei requisiti al modello dei dati, dalle API REST all'interfaccia, fino a sicurezza, test e rilascio. Nel mio project work di laurea ho realizzato una **piattaforma full stack completa** (Angular, Spring Boot, MySQL) con autenticazione JWT, pagamenti PayPal, biglietti con QR code e cifratura dei dati sensibili in ottica GDPR.
 
-## Prerequisiti
+Ho un **approccio da product engineer**: prima di scrivere codice mi chiedo quale problema stia risolvendo e per chi. Sto costruendo le basi in **AI/ML** e voglio portare queste competenze nei prodotti che sviluppo.
 
-Scegli **uno** dei due percorsi più sotto (Docker oppure installazione
-manuale) — non servono entrambi.
-
-**Per l'avvio con Docker:**
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installato e in esecuzione
-
-**Per l'avvio manuale:**
-- Java 17 (distribuzione [Eclipse Temurin](https://adoptium.net/) consigliata)
-- Maven — è già incluso nel repository come archivio portabile (`apache-maven-3.9.16-bin.zip`, cartella `backend/`), non serve installarlo separatamente
-- Node.js 18+ e npm
-- MySQL 8
-
-**In entrambi i casi**, se si vuole testare il pagamento online, è necessario
-un account [PayPal Developer](https://developer.paypal.com/) gratuito — vedi
-la sezione dedicata più sotto.
+**Aperto a:** opportunità come Junior / Full Stack Developer · collaborazioni open source · mentoring e crescita in un team di ingegneria strutturato · progetti che uniscono ingegneria del software e intelligenza artificiale.
 
 ---
 
-## Avvio rapido con Docker (consigliato)
+## Tech Stack
 
-Il modo più veloce per avere l'intero sistema funzionante (database,
-back-end e front-end) con un unico comando.
+<div align="center">
 
-**1. Clona il repository**
-```bash
-git clone https://github.com/MichelePA26/PW-VillaSerena-L31.git
-cd PW-VillaSerena-L31
-```
+**Linguaggi**
 
-**2. Crea il file `.env`** nella cartella principale del progetto (allo
-stesso livello di `docker-compose.yml`), con questo contenuto:
-```
-DB_HOST=database
-DB_PORT=3306
-DB_NAME=museo_villaserena
-DB_USER=root
-DB_ROOT_PASSWORD=<scegli una password>
+<img src="https://skillicons.dev/icons?i=java,ts,js,python,html,css&theme=dark" alt="Linguaggi" />
 
-BACKEND_PORT=8080
-JWT_SECRET=<una stringa segreta a piacere>
-ENCRYPTION_KEY=<una stringa segreta a piacere>
+**Frontend**
 
-PAYPAL_CLIENT_ID=<vedi sezione PayPal Sandbox, opzionale>
-PAYPAL_CLIENT_SECRET=<vedi sezione PayPal Sandbox, opzionale>
-```
-Per un semplice avvio dimostrativo (senza testare il pagamento online), i
-valori di `JWT_SECRET` ed `ENCRYPTION_KEY` possono essere una qualsiasi
-stringa a piacere; i campi PayPal possono restare vuoti — le sole
-funzionalità di pagamento non saranno disponibili, il resto della
-piattaforma funziona regolarmente.
+<img src="https://skillicons.dev/icons?i=angular,ts,html,css,bootstrap&theme=dark" alt="Frontend" />
 
-**3. Avvia tutto con un comando**
-```bash
-docker compose up --build
-```
+**Backend & Database**
 
-**4. Accedi all'applicazione**
-- Front-end: [http://localhost:4200](http://localhost:4200)
-- Back-end (API): [http://localhost:8080](http://localhost:8080)
-- Documentazione API interattiva: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+<img src="https://skillicons.dev/icons?i=spring,java,maven,mysql&theme=dark" alt="Backend e Database" />
 
-Per fermare il sistema: `Ctrl+C`, poi `docker compose down` (i dati del
-database restano salvati; per rimuoverli aggiungere `-v`).
+**Cloud, DevOps & Tooling**
+
+<img src="https://skillicons.dev/icons?i=git,github,docker,vscode,idea,postman,windows&theme=dark" alt="Tooling" />
+
+</div>
 
 ---
 
-## Avvio manuale (senza Docker)
+## Competenze AI / ML
 
-### 1. Database
+| Dominio | Livello | Dettagli |
+|:--|:--:|:--|
+| Fondamenti di Machine Learning | ●●○○○ | Apprendimento supervisionato e non supervisionato, valutazione dei modelli, overfitting |
+| Python per Data Science | ●●○○○ | NumPy, pandas, matplotlib, notebook Jupyter |
+| Integrazione di AI nei prodotti | ●●○○○ | Consumo di API e modelli di terze parti tramite servizi REST |
+| Prompt Engineering & LLM | ●●●○○ | Uso quotidiano di assistenti AI nel flusso di sviluppo, con verifica critica dell'output |
+| Data Engineering di base | ●●●○○ | Modellazione relazionale, query SQL, progettazione di schemi MySQL |
 
-Assicurarsi che il servizio MySQL sia in esecuzione, quindi creare ed
-eseguire lo schema:
-```bash
-mysql -u root -p < database/schema.sql
-```
-Questo comando crea il database `museo_villaserena` con tutte le tabelle e
-un set di dati di esempio (opere, eventi, dipendenti).
-
-### 2. Back-end
-
-```bash
-cd backend
-```
-Configurare le variabili d'ambiente indicate nella sezione successiva
-(tramite il proprio sistema operativo, oppure editando temporaneamente
-`src/main/resources/application.properties`), quindi avviare:
-```bash
-# Windows
-"apache-maven-3.9.16-bin\apache-maven-3.9.16\bin\mvn.cmd" spring-boot:run
-
-# macOS / Linux
-./apache-maven-3.9.16-bin/apache-maven-3.9.16/bin/mvn spring-boot:run
-```
-Il back-end sarà disponibile su [http://localhost:8080](http://localhost:8080).
-
-### 3. Front-end
-
-In un secondo terminale:
-```bash
-cd frontend
-npm install
-npm start
-```
-Il front-end sarà disponibile su [http://localhost:4200](http://localhost:4200).
+<sub>Legenda: ●○○○○ base · ●●●●● avanzato. Un livello che indico in modo onesto e che punto a far crescere.</sub>
 
 ---
 
-## Dipendenze aggiuntive installate
+## Progetti in Evidenza
 
-Oltre alle dipendenze incluse di default nei progetti Angular e Spring Boot
-generati dai rispettivi strumenti da riga di comando, il progetto utilizza
-alcune librerie aggiuntive, elencate qui per completezza (sono già
-dichiarate in `frontend/package.json` e `backend/pom.xml`, quindi vengono
-installate automaticamente da `npm install` e da Maven — non serve
-installarle una per una a mano).
+<details open>
+<summary><b>Museo "Villa Serena"</b> — Piattaforma full stack per un istituto culturale (Project Work di laurea)</summary>
 
-**Front-end (Angular), installate con `npm install <nome-libreria>`:**
+<br/>
 
-Libreria        | Comando di installazione               | A cosa serve                                                 
----             |---                                     |---                                                             
-`chart.js`      | `npm install chart.js`                 | Grafico a barre delle prenotazioni per evento, nella dashboard 
-`qrcode`        | `npm install qrcode`                   | Generazione del codice QR del biglietto digitale           
-`@types/qrcode` | `npm install --save-dev @types/qrcode` | Tipi TypeScript per la libreria `qrcode`               
+Piattaforma web completa per la gestione di un museo: catalogo digitale, eventi, prenotazioni con pagamento, feedback e area amministrativa per le risorse umane.
 
-Se si clona il repository e si esegue semplicemente `npm install` nella
-cartella `frontend/`, tutte queste dipendenze vengono scaricate
-automaticamente perché già presenti in `package.json`: la tabella sopra è
-utile solo per capire a cosa serve ciascuna, non per doverle installare
-manualmente una a una.
+| | |
+|:--|:--|
+| **Stack** | Angular · Spring Boot (Java) · MySQL · Chart.js · JWT |
+| **Scala** | Tre ruoli applicativi (Visitatore, Operatore, HR), architettura modulare con API REST |
+| **Performance** | Controllo della capienza lato server, cataloghi con ordinamento e anteprima, dashboard con grafici |
+| **Security** | Autenticazione JWT, accessi basati sui ruoli, cifratura AES-256-GCM dei campi sensibili |
+| **Impact** | Sistema completo e pronto al rilascio, con documentazione, diagrammi e tesi collegata |
+| **Repository** | [PW-VillaSerena-L31](https://github.com/MichelePA26/PW-VillaSerena-L31) |
 
-Back-end (Spring Boot), gestite da Maven tramite `pom.xml`:
+Ho progettato e sviluppato l'intero sistema in autonomia: modello dati, backend, frontend, autenticazione e documentazione (architettura, diagramma ER e casi d'uso realizzati con Graphviz). Il repository contiene anche la relazione di tesi con test e spiegazioni del codice.
 
-Dipendenza                                    | A cosa serve                         
----                                           |---                                  
-`spring-boot-starter-web`                     | Esposizione delle API REST              
-`spring-boot-starter-data-jpa`                | Persistenza dei dati (Hibernate)               
-`spring-boot-starter-security`                | Autenticazione e autorizzazione             
-`mysql-connector-j`                           | Driver JDBC per la connessione a MySQL        
-`jjwt-api`, `jjwt-impl`, `jjwt-gson` (0.12.6) | Generazione e verifica dei token JWT          
-`springdoc-openapi-starter-webmvc-ui` (3.1.0) | Documentazione interattiva delle API (Swagger UI)
-`spring-boot-starter-test`                    | Test automatici (JUnit 5 + Mockito)
+</details>
 
-Anche in questo caso non serve installare nulla manualmente: eseguendo
-`mvn spring-boot:run` (o il comando indicato nella sezione precedente),
-Maven scarica automaticamente tutte le dipendenze elencate nel `pom.xml`
-al primo avvio (potrebbe richiedere qualche minuto in più la prima volta).
+<details>
+<summary><b>Pagamenti e Biglietteria</b> — Prenotazioni con PayPal Checkout e biglietti con QR code</summary>
 
-**Risorse esterne** (non installate come dipendenze, ma caricate
-direttamente dalle pagine dell'applicazione tramite un indirizzo web):
+<br/>
 
-- **PayPal JS SDK** — bottone di pagamento nella pagina degli eventi
-- **Font Awesome** — icone dell'interfaccia
-- **Google Fonts** (Poppins, Playfair Display) — caratteri tipografici del sito pubblico
+Flusso completo di prenotazione: creazione dell'ordine, cattura del pagamento, rimborso e generazione del biglietto stampabile.
 
-Queste ultime richiedono una connessione internet attiva al momento
-dell'utilizzo dell'applicazione, anche in esecuzione locale.
+| | |
+|:--|:--|
+| **Stack** | Angular · Spring Boot · MySQL · PayPal REST API (sandbox) |
+| **Scala** | Stati distinti per eventi e prenotazioni, gestiti come macchina a stati |
+| **Performance** | Verifica dei posti disponibili prima della conferma, check-in manuale per gli operatori |
+| **Security** | Pagamento delegato a PayPal, nessun dato di carta gestito dall'applicazione |
+| **Impact** | Prenotazione, pagamento e ingresso gestiti in un unico flusso coerente |
+| **Repository** | [PW-VillaSerena-L31](https://github.com/MichelePA26/PW-VillaSerena-L31) |
 
----
+Ogni prenotazione attraversa stati ben definiti (in attesa di pagamento, confermata, in attesa di migrazione, rimborsata). Il biglietto stampabile riporta un QR code con codice univoco nel formato `VS-{eventoId}-{prenotazioneId}`.
 
-## Variabili d'ambiente
+</details>
 
-Variabile                                                      | Descrizione                                                    | Obbligatoria                
----                                                            |---                                                             |---                          
-`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_ROOT_PASSWORD` | Connessione al database                                        | Sì                          
-`BACKEND_PORT`                                                 | Porta del back-end (default 8080)                              | No                          
-`JWT_SECRET`                                                   | Chiave per la firma dei token di autenticazione                | Sì                          
-`ENCRYPTION_KEY`                                               | Chiave per la cifratura di codice fiscale e IBAN del personale | Sì                          
-`PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`                     | Credenziali dell'app PayPal (sandbox)                          | Solo per testare i pagamenti
+<details>
+<summary><b>Area HR</b> — Gestione del personale, turni e richieste, con dati sensibili cifrati</summary>
 
-Il file `.env` non va mai incluso nel controllo di versione (è già escluso
-tramite `.gitignore`).
+<br/>
+
+Pannello amministrativo dedicato con layout separato dalla navigazione pubblica, pensato per la gestione quotidiana del personale.
+
+| | |
+|:--|:--|
+| **Stack** | Angular · Spring Boot · MySQL · AES-256-GCM |
+| **Scala** | Anagrafica personale, richieste di ferie e permessi, calendario turni settimanale, notifiche |
+| **Performance** | Notifiche in-app con link di navigazione contestuali |
+| **Security** | Codice fiscale e IBAN cifrati a riposo con AES-256-GCM, accesso riservato al ruolo HR |
+| **Impact** | Processi HR digitalizzati, con attenzione ai requisiti di protezione dei dati (GDPR) |
+| **Repository** | [PW-VillaSerena-L31](https://github.com/MichelePA26/PW-VillaSerena-L31) |
+
+Il modulo mostra come un requisito di conformità, la protezione dei dati personali, diventi una scelta tecnica concreta nel modello dati e nel livello di persistenza.
+
+</details>
 
 ---
 
-## Credenziali PayPal Sandbox (solo per testare i pagamenti)
+## Esperienza
 
-1. Accedere a [developer.paypal.com](https://developer.paypal.com/) con un
-   account PayPal personale (gratuito).
-2. Sezione **Apps & Credentials**, scheda **Sandbox** → creare una nuova app
-   (o usare quella di default) e copiare **Client ID** e **Secret**.
-3. Sezione **Testing Tools → Sandbox Accounts** → recuperare le credenziali
-   di un account di tipo **Personal**, da usare per simulare un pagamento
-   durante i test (mai le proprie credenziali PayPal reali).
+### Junior Software Developer
+**Reparto IT · Azienda attuale** · *In corso*
 
----
+Lavoro nel reparto IT dell'azienda, dove sviluppo e mantengo applicazioni interne e supporto le attività tecniche quotidiane, affiancando la teoria universitaria alla pratica di un ambiente produttivo.
 
-## Primo accesso e ruoli di test
+**Ambiti di lavoro**
 
-I dati di esempio caricati da `schema.sql` includono alcuni utenti già
-presenti a scopo dimostrativo (per popolare le liste, verificare le
-relazioni tra tabelle, ecc.), **ma le loro password non sono utilizzabili
-per il login**, in quanto sostituite con un valore segnaposto non reale.
+- Sviluppo di interfacce e funzionalità frontend con **Angular**
+- Interrogazione, modellazione e manutenzione di database **MySQL**
+- Versionamento del codice e collaborazione con **Git**
+- Analisi dei problemi, correzione di bug e supporto agli utenti interni
+- Confronto costante con colleghi più esperti su qualità del codice e buone pratiche
 
-Per accedere all'applicazione:
-
-**1. Registrare un nuovo utente** dalla pagina pubblica `/registrati`. Il
-nuovo utente ottiene automaticamente il ruolo **Visitatore**, che permette
-di consultare il catalogo, prenotare eventi, lasciare feedback.
-
-**2. Per esplorare anche le aree riservate a Operatore o HR**, promuovere
-l'utente appena creato direttamente sul database:
-
-```sql
--- Promuove l'utente a Operatore (gestione opere/eventi/prenotazioni)
-UPDATE utente SET ruolo = 'OPERATORE' WHERE email = 'la-tua-email@example.com';
-```
-
-```sql
--- Promuove l'utente a HR: richiede DUE passaggi, non solo il ruolo,
--- perché il pannello amministrativo si aspetta anche un profilo
--- dipendente collegato
-UPDATE utente SET ruolo = 'HR' WHERE email = 'la-tua-email@example.com';
-
-INSERT INTO dipendente (utente_id, mansione, data_assunzione, stato, tipo_contratto, livello_inquadramento)
-VALUES (
-  (SELECT id FROM utente WHERE email = 'la-tua-email@example.com'),
-  'Responsabile HR', CURDATE(), 'ATTIVO', 'TEMPO_INDETERMINATO', 'Quadro'
-);
-```
-
-Dopo aver eseguito uno di questi comandi, **effettuare nuovamente il login**
-(un token già ottenuto in precedenza non riflette il nuovo ruolo).
-
-Un utente con ruolo HR, dopo il login, viene indirizzato automaticamente al
-pannello amministrativo (`/admin`), da cui è possibile assumere altri
-utenti tramite l'interfaccia stessa ("Nuova assunzione"), senza dover
-ripetere questa procedura via SQL.
+`Angular` `TypeScript` `MySQL` `Git` `REST API` `Problem Solving` `Lavoro di squadra`
 
 ---
 
-## Documentazione delle API
+## Riconoscimenti
 
-- **Swagger UI** (documentazione interattiva, generata automaticamente):
-  [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
-  con il back-end in esecuzione.
-- **Collezione Postman**: nella cartella [`postman/`](./postman) di questo
-  repository è disponibile `Museo_VillaSerena.postman_collection.json`,
-  importabile direttamente in Postman, con richieste pronte per ogni
-  endpoint dell'applicazione, organizzate per area funzionale. La stessa
-  cartella contiene alcuni screenshot dei test più significativi.
+<div align="center">
+
+| Riconoscimento | Dettagli |
+|:--|:--|
+| **Laurea triennale L-31** | Informatica per le Aziende Digitali, Università Telematica Pegaso |
+| **Project Work di laurea** | Piattaforma full stack Angular, Spring Boot e MySQL per il Museo "Villa Serena" |
+| **Pagamenti reali in sandbox** | Integrazione completa con PayPal Checkout: ordine, cattura e rimborso |
+| **Sicurezza dei dati** | Cifratura AES-256-GCM dei dati sensibili, in ottica GDPR |
+| **Studio e lavoro insieme** | Percorso universitario portato avanti in parallelo a un'esperienza professionale nel settore IT |
+
+</div>
 
 ---
 
-## Struttura del repository
+## Certificazioni
 
-```
-PW-VillaSerena-L31/
-├── backend/              Applicazione Spring Boot (API REST)
-├── frontend/             Applicazione Angular
-├── database/
-│   └── schema.sql        Schema del database e dati di esempio
-├── postman/               Collezione Postman e screenshot dei test
-├── docker-compose.yml     Avvio orchestrato di database, back-end, front-end
-├── .env.example           Modello delle variabili d'ambiente richieste
-├── Readme.md                             Informazioni sull'installazione
-├── Guida_Passaggio_Produzione.docx       Guida Teorico per passaggio in Produzione 
-├── PRODUCTION_CHECKLIST.md               Guida Tecnica per passaggio in Produzione
-└── Report_PW_Museo_Villa_Serena.docx     Report tecnico completo
+Percorso di formazione pianificato per i prossimi mesi.
+
+**AWS**
+
+![AWS Cloud Practitioner](https://img.shields.io/badge/AWS%20Cloud%20Practitioner-Obiettivo-4F46E5?style=flat-square&logo=amazonaws&logoColor=white)
+![AWS Developer Associate](https://img.shields.io/badge/AWS%20Developer%20Associate-Obiettivo-6D28D9?style=flat-square&logo=amazonaws&logoColor=white)
+
+**Oracle**
+
+![Oracle Java SE](https://img.shields.io/badge/Oracle%20Certified%20Professional%20Java%20SE-Obiettivo-8B5CF6?style=flat-square&logo=oracle&logoColor=white)
+
+**Cisco**
+
+![Cisco Networking](https://img.shields.io/badge/Cisco%20Networking%20Academy-Obiettivo-4F46E5?style=flat-square&logo=cisco&logoColor=white)
+![Cisco CCNA](https://img.shields.io/badge/Cisco%20CCNA-Obiettivo-6D28D9?style=flat-square&logo=cisco&logoColor=white)
+
+**Corsi online (stile NPTEL)**
+
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning%20e%20AI-In%20studio-8B5CF6?style=flat-square&logo=coursera&logoColor=white)
+![Spring Framework](https://img.shields.io/badge/Spring%20Framework-In%20studio-4F46E5?style=flat-square&logo=spring&logoColor=white)
+
+---
+
+## Profili di Coding
+
+<div align="center">
+
+[![LeetCode](https://img.shields.io/badge/LeetCode-4F46E5?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/MichelePA26)
+[![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-6D28D9?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://www.geeksforgeeks.org/user/MichelePA26)
+[![HackerRank](https://img.shields.io/badge/HackerRank-8B5CF6?style=for-the-badge&logo=hackerrank&logoColor=white)](https://www.hackerrank.com/profile/MichelePA26)
+[![CodeChef](https://img.shields.io/badge/CodeChef-312E81?style=for-the-badge&logo=codechef&logoColor=white)](https://www.codechef.com/users/MichelePA26)
+
+</div>
+
+---
+
+## Statistiche GitHub
+
+<div align="center">
+
+<img height="180" src="https://github-readme-stats.vercel.app/api?username=MichelePA26&show_icons=true&hide_border=false&bg_color=0D1117&title_color=8B5CF6&icon_color=6366F1&text_color=C9D1D9&border_color=4C1D95&locale=it" alt="GitHub Stats" />
+<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MichelePA26&layout=compact&langs_count=8&hide_border=false&bg_color=0D1117&title_color=8B5CF6&text_color=C9D1D9&border_color=4C1D95&locale=it" alt="Top Languages" />
+
+<img width="100%" src="https://streak-stats.demolab.com?user=MichelePA26&background=0D1117&ring=8B5CF6&fire=6366F1&currStreakLabel=8B5CF6&currStreakNum=C9D1D9&sideNums=C9D1D9&sideLabels=8B5CF6&dates=8B949E&border=4C1D95&stroke=4C1D95&locale=it" alt="GitHub Streak" />
+
+</div>
+
+---
+
+## Trofei GitHub
+
+<div align="center">
+
+<img src="https://github-profile-trophy.vercel.app/?username=MichelePA26&theme=tokyonight&no-frame=true&no-bg=true&margin-w=12&column=7" alt="GitHub Trophies" />
+
+</div>
+
+---
+
+## Attività dei Contributi
+
+<div align="center">
+
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=MichelePA26&bg_color=0D1117&color=8B5CF6&line=6366F1&point=C4B5FD&area=true&area_color=4C1D95&hide_border=true&radius=8" alt="Contribution Graph" />
+
+</div>
+
+---
+
+## Contribution Snake
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MichelePA26/MichelePA26/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MichelePA26/MichelePA26/output/github-snake.svg" />
+  <img alt="Contribution Snake" src="https://raw.githubusercontent.com/MichelePA26/MichelePA26/output/github-snake-dark.svg" />
+</picture>
+
+</div>
+
+---
+
+## Focus Attuale
+
+```yaml
+learning:
+  - Architetture a microservizi con Spring Boot
+  - Testing automatico (JUnit, Mockito, Jasmine)
+  - Fondamenti di Machine Learning con Python
+  - Cloud computing e fondamenti di AWS
+
+building:
+  - Evoluzione della piattaforma Museo "Villa Serena"
+  - Scansione QR da fotocamera per il check-in
+  - Aggiornamento dello schema SQL e del flusso di reclutamento "Lavora con noi"
+
+exploring:
+  - Docker e containerizzazione delle applicazioni
+  - CI/CD con GitHub Actions
+  - Integrazione di LLM in applicazioni web
+
+open_to:
+  - Ruoli Junior / Full Stack Developer
+  - Progetti open source
+  - Collaborazioni e mentoring
 ```
 
 ---
 
-## Documentazione aggiuntiva
+## Contatti
 
-- **Report tecnico completo** (architettura, modello dati, scelte
-  progettuali, test): `Report_PW_Museo_Villa_Serena.odt`
+<div align="center">
 
-- **Guida al passaggio in produzione**: `Guida_Passaggio_Produzione.docx`
-  e `PRODUCTION_CHECKLIST.md`
+[![Gmail](https://img.shields.io/badge/Gmail-4F46E5?style=for-the-badge&logo=gmail&logoColor=white)](mailto:maxyray7650@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-6D28D9?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michelepa26)
+[![GitHub](https://img.shields.io/badge/GitHub-8B5CF6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/MichelePA26)
+[![Portfolio](https://img.shields.io/badge/Portfolio-312E81?style=for-the-badge&logo=googlechrome&logoColor=white)](https://michelepa26.github.io)
+
+</div>
 
 ---
 
-**Autore:** Michele — Project Work, Corso di Laurea in Informatica per le
-Aziende Digitali (L-31), Università Telematica Pegaso, A.A. 2025/2026.
+<div align="center">
+
+*"Scrivere codice è un mestiere che si impara costruendo, sbagliando e migliorando, un commit alla volta."*
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,50:6D28D9,100:4F46E5&height=140&section=footer" alt="Footer" />
+
+</div>
